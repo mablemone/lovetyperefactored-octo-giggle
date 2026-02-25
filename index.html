@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>恋爱番宇宙 × 依恋类型测试</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root {
+        --bg-gradient: linear-gradient(135deg, #f9e4ff, #e3f0ff);
+        --primary: #f38fbf;
+        --primary-soft: rgba(243, 143, 191, 0.2);
+        --accent: #7c8cff;
+        --accent-soft: rgba(124, 140, 255, 0.12);
+        --text-main: #2e2a3b;
+        --text-sub: #6f6b80;
+        --card-bg: rgba(255, 255, 255, 0.82);
+        --border-soft: rgba(255, 255, 255, 0.7);
+        --shadow-soft: 0 18px 40px rgba(75, 46, 118, 0.08);
+        --radius-lg: 24px;
+        --radius-md: 18px;
+        --radius-sm: 999px;
+        --transition-fast: 0.18s ease-out;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+          "PingFang SC", "Microsoft YaHei", sans-serif;
+        background-image: var(--bg-gradient);
+        color: var(--text-main);
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+      }
+
+      .page-shell {
+        width: 100%;
+        max-width: 1080px;
+        padding: 32px 16px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      @media (min-width: 768px) {
+        .page-shell {
+          padding: 40px 32px 48px;
+        }
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand-title {
+        font-size: 18px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-sub);
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        color: var(--text-sub);
+      }
+
+      .pill {
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        background: rgba(255, 255, 255, 0.6);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--text-sub);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 10px 30px rgba(130, 117, 180, 0.16);
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-soft);
+        box-shadow: var(--shadow-soft);
+        padding: 24px 18px;
+        backdrop-filter: blur(18px);
+      }
+
+      @media (min-width: 768px) {
+        .card {
+          padding: 32px 28px;
+        }
+      }
+
+      .scene {
+        display: none;
+        animation: fadeIn 0.25s ease-out;
+      }
+
+      .scene.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-title {
+        font-size: clamp(26px, 4vw, 32px);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .hero-highlight {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid var(--accent-soft);
+        font-size: 12px;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .hero-sub {
+        font-size: 14px;
+        color: var(--text-sub);
+        margin-bottom: 24px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .btn {
+        border-radius: var(--radius-sm);
+        padding: 10px 22px;
+        border: none;
+        font-size: 14px;
+        cursor: pointer;
+        transition: transform var(--transition-fast),
+          box-shadow var(--transition-fast), background-color var(--transition-fast),
+          color var(--transition-fast), opacity var(--transition-fast);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: radial-gradient(circle at 0 0, #ffe5f4 0, #f38fbf 18%, #7c8cff 80%);
+        color: white;
+        box-shadow: 0 16px 32px rgba(244, 143, 191, 0.4);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 18px 38px rgba(244, 143, 191, 0.45);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 1);
+        transform: translateY(-1px);
+      }
+
+      .pill-hint {
+        font-size: 12px;
+        color: var(--text-sub);
+      }
+
+      .section-title {
+        font-size: 18px;
+        margin-bottom: 16px;
+      }
+
+      .gender-options,
+      .choices {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      @media (min-width: 600px) {
+        .gender-options {
+          flex-direction: row;
+        }
+      }
+
+      .option-card {
+        flex: 1;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.8);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+          border-color var(--transition-fast), background-color var(--transition-fast);
+      }
+
+      .option-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 0 0, rgba(243, 143, 191, 0.1), transparent 60%);
+        opacity: 0;
+        transition: opacity var(--transition-fast);
+        pointer-events: none;
+      }
+
+      .option-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(119, 99, 193, 0.2);
+      }
+
+      .option-card.selected {
+        border-color: rgba(243, 143, 191, 0.85);
+        box-shadow: 0 18px 38px rgba(243, 143, 191, 0.35);
+        background: rgba(255, 255, 255, 0.95);
+      }
+
+      .option-card.selected::before {
+        opacity: 1;
+      }
+
+      .option-label {
+        font-weight: 600;
+      }
+
+      .option-desc {
+        font-size: 12px;
+        color: var(--text-sub);
+      }
+
+      .progress-bar-track {
+        width: 100%;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.8);
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        width: 0;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #f38fbf, #7c8cff);
+        transition: width 0.25s ease-out;
+      }
+
+      .question-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 10px;
+        font-size: 12px;
+        color: var(--text-sub);
+      }
+
+      .question-text {
+        font-size: 16px;
+        margin-bottom: 18px;
+      }
+
+      .nav-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .nav-row .btn {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .nav-row .btn-ghost {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        color: var(--text-sub);
+      }
+
+      .nav-row .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.85);
+        color: var(--text-main);
+      }
+
+      .characters-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 720px) {
+        .characters-row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .char-card {
+        position: relative;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        overflow: hidden;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: center;
+        text-align: center;
+        transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+          opacity var(--transition-fast), filter var(--transition-fast), border-color var(--transition-fast);
+      }
+
+      .char-card img {
+        width: 100%;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        border-radius: 14px;
+      }
+
+      .char-name {
+        font-size: 13px;
+      }
+
+      .char-tag {
+        font-size: 10px;
+        color: var(--text-sub);
+      }
+
+      .char-card.muted {
+        opacity: 0.5;
+        filter: grayscale(0.7);
+      }
+
+      .char-card.highlight {
+        border-color: rgba(243, 143, 191, 0.95);
+        box-shadow: 0 0 0 1px rgba(243, 143, 191, 0.6),
+          0 16px 36px rgba(243, 143, 191, 0.45);
+        transform: translateY(-4px) scale(1.03);
+      }
+
+      .char-card.highlight::after {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background: conic-gradient(
+          from 0deg,
+          rgba(243, 143, 191, 0.15),
+          rgba(124, 140, 255, 0.02),
+          rgba(243, 143, 191, 0.15)
+        );
+        opacity: 0.75;
+        mix-blend-mode: soft-light;
+        pointer-events: none;
+      }
+
+      .char-card-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .result-main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      @media (max-width: 900px) {
+        .result-main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .result-summary-title {
+        font-size: 18px;
+        margin-bottom: 4px;
+      }
+
+      .result-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 10px 0 14px;
+      }
+
+      .chip {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.86);
+        color: var(--text-sub);
+      }
+
+      .chip-accent {
+        border-color: rgba(243, 143, 191, 0.9);
+        color: var(--accent);
+      }
+
+      .text-block {
+        font-size: 13px;
+        color: var(--text-sub);
+        line-height: 1.7;
+      }
+
+      .text-block strong {
+        color: var(--text-main);
+      }
+
+      .radar-card {
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        background: rgba(255, 255, 255, 0.92);
+        padding: 12px 12px 6px;
+      }
+
+      .radar-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 4px;
+      }
+
+      .radar-title-row span {
+        font-size: 12px;
+        color: var(--text-sub);
+      }
+
+      .result-sections {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .result-section-title {
+        font-size: 13px;
+        margin-bottom: 2px;
+      }
+
+      .result-section-tag {
+        font-size: 11px;
+        color: var(--text-sub);
+        margin-bottom: 4px;
+      }
+
+      .share-card {
+        margin-top: 18px;
+        border-radius: 24px;
+        padding: 14px 16px;
+        background: radial-gradient(circle at 0 0, rgba(243, 143, 191, 0.16), transparent 55%),
+          radial-gradient(circle at 100% 100%, rgba(124, 140, 255, 0.18), transparent 55%),
+          rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.88);
+        display: grid;
+        grid-template-columns: 80px minmax(0, 1.2fr);
+        gap: 12px;
+        align-items: center;
+      }
+
+      @media (min-width: 640px) {
+        .share-card {
+          grid-template-columns: 96px minmax(0, 1.3fr) 120px;
+        }
+      }
+
+      .share-avatar-wrap {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 16px 32px rgba(139, 112, 199, 0.32);
+        border: 1px solid rgba(255, 255, 255, 0.96);
+      }
+
+      .share-avatar-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .share-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .share-line-main {
+        font-size: 14px;
+      }
+
+      .share-line-sub {
+        font-size: 12px;
+        color: var(--text-sub);
+      }
+
+      .share-actions {
+        display: none;
+        justify-content: flex-end;
+      }
+
+      @media (min-width: 640px) {
+        .share-actions {
+          display: flex;
+        }
+      }
+
+      .mini-radar {
+        width: 76px;
+        height: 76px;
+      }
+
+      footer {
+        font-size: 11px;
+        color: var(--text-sub);
+        text-align: right;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header>
+        <div class="brand">
+          <div class="brand-title">LOVE ANIME × ATTACHMENT</div>
+          <div class="brand-sub">恋爱番宇宙 · 依恋类型轻心理测试</div>
+        </div>
+        <div class="pill">
+          <span>心理学 × 二次元</span>
+          <span>·</span>
+          <span>轻学术氛围</span>
+        </div>
+      </header>
+
+      <main>
+        <!-- 首页 -->
+        <section class="card scene active" id="scene-home">
+          <div class="hero-highlight">恋爱番风格 × 依恋类型</div>
+          <h1 class="hero-title">你的恋爱番宇宙正在加载中</h1>
+          <p class="hero-sub">
+            在各种暧昧、错过和心动之前，你与人靠近与退缩的方式，早已写在依恋脚本里。
+            花几分钟，看看你更像哪一位恋爱番主角。
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="btn-start">开始测试</button>
+            <span class="pill-hint">约 3 分钟 · 8～12 题 · 结果可生成分享卡片</span>
+          </div>
+        </section>
+
+        <!-- 性别选择页 -->
+        <section class="card scene" id="scene-gender">
+          <div class="section-title">先选一个视角</div>
+          <p class="hero-sub">
+            为了帮你匹配更贴脸的角色立绘，请先选择一个更习惯的性别视角。这个选择只影响展示的主角形象，不会限制你的结果。
+          </p>
+          <div class="gender-options" id="gender-options">
+            <div class="option-card" data-gender="male">
+              <div class="option-label">男生视角</div>
+              <div class="option-desc">更偏向男性角色的主角氛围。</div>
+            </div>
+            <div class="option-card" data-gender="female">
+              <div class="option-label">女生视角</div>
+              <div class="option-desc">更偏向女性角色的主角氛围。</div>
+            </div>
+            <div class="option-card" data-gender="any">
+              <div class="option-label">不限 / 只看氛围</div>
+              <div class="option-desc">让系统自由为你匹配最贴切的角色形象。</div>
+            </div>
+          </div>
+          <div class="nav-row">
+            <button class="btn btn-ghost" id="btn-gender-back">返回首页</button>
+            <button class="btn btn-primary" id="btn-gender-next">进入答题</button>
+          </div>
+        </section>
+
+        <!-- 答题页 -->
+        <section class="card scene" id="scene-quiz">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="quiz-progress"></div>
+          </div>
+          <div class="question-meta">
+            <span id="quiz-count-label">第 1 题</span>
+            <span id="quiz-dimension-label">亲密需求</span>
+          </div>
+          <div class="question-text" id="quiz-question-text">
+            题目加载中……
+          </div>
+          <div class="choices" id="quiz-choices"></div>
+          <div class="nav-row">
+            <button class="btn btn-ghost" id="btn-quiz-prev">上一题</button>
+            <button class="btn btn-primary" id="btn-quiz-next">下一题</button>
+          </div>
+        </section>
+
+        <!-- 结果页 -->
+        <section class="card scene" id="scene-result">
+          <div class="section-title">你的恋爱番主角 · 以及他的依恋脚本</div>
+
+          <div class="characters-row" id="characters-row"></div>
+
+          <div class="result-main">
+            <div>
+              <div class="result-summary-title" id="result-main-title">
+                你更像 —— 角色名
+              </div>
+              <div class="result-chips">
+                <div class="chip chip-accent" id="chip-atmosphere">恋爱番氛围 ——</div>
+                <div class="chip" id="chip-attachment">依恋类型 ——</div>
+              </div>
+              <div class="text-block" id="text-anime">
+                🌸 这里会是一小段带画面感的恋爱番氛围说明。
+              </div>
+              <div class="result-sections">
+                <div>
+                  <div class="result-section-title">🧠 依恋类型 · 轻心理说明</div>
+                  <div class="result-section-tag" id="attachment-label-tag">安全型 / 焦虑型 / 回避型 / 恐惧回避型</div>
+                  <div class="text-block" id="text-attachment">
+                    一小段温和、清楚的解释，帮助你知道自己在亲密关系中更常见的反应和期待。
+                  </div>
+                </div>
+                <div>
+                  <div class="result-section-title">💌 送给你的温柔建议</div>
+                  <div class="text-block" id="text-advice">
+                    这里会是一两句非说教的建议，提醒你如何在关系里照顾自己，而不是责怪自己。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <!-- 雷达图 -->
+              <div class="radar-card">
+                <div class="radar-title-row">
+                  <span>恋爱画像雷达图</span>
+                  <span>亲密 / 表达 / 情绪 / 主动 / 安全感</span>
+                </div>
+                <canvas id="radar-canvas" width="320" height="260"></canvas>
+              </div>
+
+              <!-- 分享卡片 -->
+              <div class="share-card">
+                <div class="share-avatar-wrap">
+                  <img id="share-avatar" src="" alt="分享头像" />
+                </div>
+                <div class="share-meta">
+                  <div class="share-line-main" id="share-title">
+                    [角色名] · [恋爱番氛围]
+                  </div>
+                  <div class="share-line-sub" id="share-subtitle">
+                    [依恋类型] —— 一句适合做签名的台词或总结。
+                  </div>
+                </div>
+                <div class="share-actions">
+                  <canvas class="mini-radar" id="mini-radar"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-row" style="margin-top: 20px">
+            <button class="btn btn-ghost" id="btn-restart">重新测试</button>
+            <button class="btn btn-secondary" id="btn-scroll-top">回到顶部</button>
+          </div>
+        </section>
+      </main>
+
+      <footer>结果仅作为自我觉察的轻量参考，不替代专业心理咨询。</footer>
+    </div>
+
+    <!-- 使用 CDN 版 Chart.js 绘制雷达图 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+      const scenes = {
+        home: document.getElementById("scene-home"),
+        gender: document.getElementById("scene-gender"),
+        quiz: document.getElementById("scene-quiz"),
+        result: document.getElementById("scene-result"),
+      };
+
+      function showScene(key) {
+        Object.values(scenes).forEach((el) => el.classList.remove("active"));
+        scenes[key].classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      let selectedGender = null; // 'male' | 'female' | 'any'
+
+      document.getElementById("btn-start").addEventListener("click", () => {
+        showScene("gender");
+      });
+
+      document.getElementById("btn-gender-back").addEventListener("click", () => {
+        showScene("home");
+      });
+
+      const genderCards = Array.from(
+        document.querySelectorAll("#gender-options .option-card")
+      );
+      genderCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          genderCards.forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          selectedGender = card.dataset.gender;
+        });
+      });
+
+      document.getElementById("btn-gender-next").addEventListener("click", () => {
+        if (!selectedGender) {
+          alert("请选择一个更习惯的视角，再进入答题。");
+          return;
+        }
+        showScene("quiz");
+        renderQuestion();
+      });
+
+      const questions = [
+        {
+          text: "在亲密关系里，你对“黏在一起”的需求是？",
+          dimension: "亲密需求",
+          dimensionKey: "closeness",
+          choices: [
+            { label: "几乎随时都想在一起、保持联系最好。", value: 5 },
+            { label: "希望常联系，但也需要一点私人空间。", value: 4 },
+            { label: "保持适度见面就好，有各自的生活更舒服。", value: 3 },
+            { label: "太黏腻会让我有点不适，保持距离才安全。", value: 2 },
+            { label: "我更习惯各过各的，亲密太多会想逃。", value: 1 },
+          ],
+        },
+        {
+          text: "当你在意的人消息很久没回，你最常见的反应是？",
+          dimension: "情绪波动",
+          dimensionKey: "emotion",
+          choices: [
+            { label: "会反复看聊天记录，忍不住脑补各种可能。", value: 5 },
+            { label: "会有点不安，但会提醒自己对方可能忙。", value: 4 },
+            { label: "心里会在意一下，但很快继续做自己的事。", value: 3 },
+            { label: "觉得还好，该忙什么就忙什么。", value: 2 },
+            { label: "基本不会起太大情绪波动。", value: 1 },
+          ],
+        },
+        {
+          text: "如果你想念对方，你更常会：",
+          dimension: "主动程度",
+          dimensionKey: "initiative",
+          choices: [
+            { label: "秒回、主动找话题，希望对方感受到我的在意。", value: 5 },
+            { label: "想联系就会发，但也会简单观察对方状态。", value: 4 },
+            { label: "犹豫一下，看对方最近是否常主动。", value: 3 },
+            { label: "很多时候会“等对方先来找我”。", value: 2 },
+            { label: "就算很想念，也会默默压住不去打扰。", value: 1 },
+          ],
+        },
+        {
+          text: "你在关系里表达自己真实需求（比如想被安慰、想约会）的难易程度是？",
+          dimension: "表达能力",
+          dimensionKey: "expression",
+          choices: [
+            { label: "很直接，会温柔但清楚地说出来。", value: 5 },
+            { label: "大多数情况能说，但会斟酌语气。", value: 4 },
+            { label: "会绕一点表达，希望对方能懂我的暗示。", value: 3 },
+            { label: "很难直接说出口，怕麻烦到对方。", value: 2 },
+            { label: "几乎不会说，把需求藏在心里。", value: 1 },
+          ],
+        },
+        {
+          text: "当关系出现矛盾或冷战，你更可能：",
+          dimension: "安全感指数",
+          dimensionKey: "security",
+          choices: [
+            { label: "主动沟通、承担自己的部分，相信关系可以修补。", value: 5 },
+            { label: "需要一点时间平静，然后会尝试好好谈。", value: 4 },
+            { label: "视情况而定，有时会躲，有时会硬着头皮谈。", value: 3 },
+            { label: "倾向于退开，假装没事，等时间冲淡。", value: 2 },
+            { label: "直接把自己抽离，觉得“算了，这段就这样吧”。", value: 1 },
+          ],
+        },
+        {
+          text: "当对方情绪低落时，你通常会：",
+          dimension: "表达能力",
+          dimensionKey: "expression",
+          choices: [
+            { label: "很自然地安慰、陪伴，愿意听他/她慢慢说。", value: 5 },
+            { label: "虽然紧张，但会努力找话题、给到回应。", value: 4 },
+            { label: "想关心，却总觉得怎么说都不太对。", value: 3 },
+            { label: "有点手足无措，会把话咽回去。", value: 2 },
+            { label: "会刻意保持距离，怕自己说错话更糟。", value: 1 },
+          ],
+        },
+        {
+          text: "你对“被看见真实的自己”这件事，内心真实的感受是？",
+          dimension: "亲密需求",
+          dimensionKey: "closeness",
+          choices: [
+            { label: "很渴望，有人愿意了解真实的我很珍贵。", value: 5 },
+            { label: "希望被看见，但也怕太赤裸。", value: 4 },
+            { label: "可以被了解一部分，但保留核心区域。", value: 3 },
+            { label: "对方太了解我会让我紧张。", value: 2 },
+            { label: "更喜欢把自己复杂的一面藏起来。", value: 1 },
+          ],
+        },
+        {
+          text: "在恋爱里，你对“失去对方”的敏感程度是？",
+          dimension: "情绪波动",
+          dimensionKey: "emotion",
+          choices: [
+            { label: "非常敏感，稍微有一点疏远都会让我心慌。", value: 5 },
+            { label: "会担心，但能通过对话慢慢稳定下来。", value: 4 },
+            { label: "会不舒服，但通常能自己调整过去。", value: 3 },
+            { label: "不太会往“失去”那边想。", value: 2 },
+            { label: "即使关系变化，也会告诉自己“没关系，我可以”。", value: 1 },
+          ],
+        },
+      ];
+
+      let currentIndex = 0;
+      const answers = [];
+
+      const progressEl = document.getElementById("quiz-progress");
+      const countLabelEl = document.getElementById("quiz-count-label");
+      const dimLabelEl = document.getElementById("quiz-dimension-label");
+      const questionTextEl = document.getElementById("quiz-question-text");
+      const choicesEl = document.getElementById("quiz-choices");
+
+      function renderQuestion() {
+        const q = questions[currentIndex];
+        countLabelEl.textContent = `第 ${currentIndex + 1} 题 / 共 ${questions.length} 题`;
+        dimLabelEl.textContent = q.dimension;
+        questionTextEl.textContent = q.text;
+
+        const progress = ((currentIndex + 1) / questions.length) * 100;
+        progressEl.style.width = progress + "%";
+
+        choicesEl.innerHTML = "";
+        q.choices.forEach((choice, idx) => {
+          const card = document.createElement("div");
+          card.className = "option-card";
+          const label = document.createElement("div");
+          label.className = "option-label";
+          label.textContent = choice.label;
+          card.appendChild(label);
+          const saved = answers[currentIndex];
+          if (saved && saved.value === choice.value) {
+            card.classList.add("selected");
+          }
+          card.addEventListener("click", () => {
+            answers[currentIndex] = {
+              dimensionKey: q.dimensionKey,
+              value: choice.value,
+            };
+            Array.from(choicesEl.children).forEach((c) =>
+              c.classList.remove("selected")
+            );
+            card.classList.add("selected");
+          });
+          choicesEl.appendChild(card);
+        });
+      }
+
+      document.getElementById("btn-quiz-prev").addEventListener("click", () => {
+        if (currentIndex === 0) {
+          if (confirm("确定要返回吗？当前作答会保留。")) {
+            showScene("gender");
+          }
+          return;
+        }
+        currentIndex -= 1;
+        renderQuestion();
+      });
+
+      document.getElementById("btn-quiz-next").addEventListener("click", () => {
+        if (!answers[currentIndex]) {
+          alert("先选一个最接近你状态的选项吧。");
+          return;
+        }
+        if (currentIndex < questions.length - 1) {
+          currentIndex += 1;
+          renderQuestion();
+        } else {
+          computeResultAndShow();
+        }
+      });
+
+      const characterConfig = [
+        {
+          key: "strategic",
+          label: "策略暗恋型",
+          attachment: "焦虑型依恋",
+          animeText:
+            "你像一部处处埋线的小心翼翼恋爱番，把喜欢藏进计划里，再一点点露出真心。",
+          attachmentText:
+            "你对关系细节高度敏感，容易在对方的回应里寻找线索，担心自己是不是“被忽略”。在爱里你很认真，只是有时也会被自己的不安牵着走。",
+          adviceText:
+            "试着让“表达需要”比“揣测对方”先一步出现。允许自己被看见脆弱，是一种需要勇气但很值得的亲密练习。",
+          characters: {
+            male: {
+              name: "白银御行",
+              image: "images/shirogane.png",
+            },
+            female: {
+              name: "四宫辉夜",
+              image: "images/kaguya.png",
+            },
+          },
+        },
+        {
+          key: "gentle_growth",
+          label: "温柔成长型",
+          attachment: "安全型依恋",
+          animeText:
+            "你像一部慢慢相互治愈的校园恋爱番，在细小日常里磨合、在一次次靠近中长出勇气。",
+          attachmentText:
+            "你大多时候能相信关系，也愿意在合适的边界内表达自己。在亲密和独立之间，你会努力找到一个对双方都舒适的平衡。",
+          adviceText:
+            "继续保留你愿意倾听、也愿意被看见的一面。偶尔也允许自己“没那么会照顾别人”，只是回到一个普通人就好。",
+          characters: {
+            male: {
+              name: "宫村伊澄",
+              image: "images/miyamura.png",
+            },
+            female: {
+              name: "堀京子",
+              image: "images/hori.png",
+            },
+          },
+        },
+        {
+          key: "destined",
+          label: "宿命浪漫型",
+          attachment: "焦虑-安全混合倾向",
+          animeText:
+            "你像一部跨越时空的错身恋爱番，心动本身就带着一点宿命感与不确定的惆怅。",
+          attachmentText:
+            "你非常重视情绪和连结的瞬间，相信“遇见本身很重要”。有时会在关系的起伏中摇摆，但也愿意为了喜欢的人调整自己。",
+          adviceText:
+            "把那些不确定感，化成与你自己更稳定的关系。即使故事走散，爱过的那部分也会沉淀成你的底气。",
+          characters: {
+            male: {
+              name: "立花泷",
+              image: "images/taki.png",
+            },
+            female: {
+              name: "宫水三叶",
+              image: "images/mitsuha.png",
+            },
+          },
+        },
+        {
+          key: "rational",
+          label: "冷静理智型",
+          attachment: "回避型依恋",
+          animeText:
+            "你像一部嘴上云淡风轻、内心悄悄在意的都市恋爱番，把情绪收得很紧，却在关键时刻出手很稳。",
+          attachmentText:
+            "你习惯先照顾好自己的边界，再考虑向谁敞开。亲密对你来说并不是不存在，而是需要更长时间确认“安全”之后才会出现。",
+          adviceText:
+            "你可以继续保留理性，同时在信任的人面前，允许自己偶尔“不那么强大”。当你选择慢慢靠近，对方也会看见你认真的一面。",
+          characters: {
+            male: {
+              name: "梓川咲太",
+              image: "images/sakuta.png",
+            },
+            female: {
+              name: "樱岛麻衣",
+              image: "images/mai.png",
+            },
+          },
+        },
+        {
+          key: "pure",
+          label: "青涩直球型",
+          attachment: "偏安全型依恋",
+          animeText:
+            "你像一部校园直球拉扯番，把喜欢写在眼睛里，用一点点恶作剧和坦率撑起整个故事。",
+          attachmentText:
+            "你对喜欢这件事不擅掩饰，也常常选择用行动表达在意。偶尔会纠结，但多半愿意相信“一起解决就好”。",
+          adviceText:
+            "保持你的真诚，同时也练习在不确定时安放自己的情绪。直球也可以带上对自己的温柔，而不是只顾着照亮对方。",
+          characters: {
+            male: {
+              name: "西片",
+              image: "images/nishikata.png",
+            },
+            female: {
+              name: "高木",
+              image: "images/takagi.png",
+            },
+          },
+        },
+        {
+          key: "restrained",
+          label: "克制深情型",
+          attachment: "恐惧回避型依恋",
+          animeText:
+            "你像一部安静到最后一集才坦白的音乐或青春番，把爱藏在音符和缝隙里，深情而疏离。",
+          attachmentText:
+            "你很重感情，却也很怕受伤。你既渴望深刻的连结，又会在靠近到某个距离时本能后撤，于是常在“想靠近”和“想保护自己”之间摇摆。",
+          adviceText:
+            "你可以从一点点练习开始：先学会在安全的人面前承认“我其实也会难过”。爱不一定总是巨大的牺牲，也可以是对自己温柔的转身。",
+          characters: {
+            male: {
+              name: "有马公生",
+              image: "images/arima.png",
+            },
+            female: {
+              name: "宫园薰",
+              image: "images/kaori.png",
+            },
+          },
+        },
+      ];
+
+      function computeScores() {
+        const dims = {
+          closeness: [],
+          expression: [],
+          emotion: [],
+          initiative: [],
+          security: [],
+        };
+        answers.forEach((ans) => {
+          if (!ans) return;
+          dims[ans.dimensionKey].push(ans.value);
+        });
+        const avg = (arr) =>
+          arr.length ? arr.reduce((s, v) => s + v, 0) / arr.length : 3;
+        return {
+          closeness: avg(dims.closeness),
+          expression: avg(dims.expression),
+          emotion: avg(dims.emotion),
+          initiative: avg(dims.initiative),
+          security: avg(dims.security),
+        };
+      }
+
+      function mapToProfile(scores) {
+        const { closeness, expression, emotion, initiative, security } = scores;
+        const anxiety = (emotion + closeness - security) / 3;
+        const avoidance = (6 - closeness + 6 - initiative) / 2;
+        const baseSecurity = security;
+
+        if (baseSecurity >= 4 && anxiety <= 3 && avoidance <= 3) {
+          return characterConfig[1];
+        }
+        if (baseSecurity >= 3.6 && initiative >= 3.5 && emotion <= 3.5) {
+          return characterConfig[4];
+        }
+        if (anxiety >= 3.8 && closeness >= 4) {
+          return characterConfig[0];
+        }
+        if (avoidance >= 3.8 && baseSecurity <= 3) {
+          return characterConfig[3];
+        }
+        if (anxiety >= 3.3 && baseSecurity >= 3.3) {
+          return characterConfig[2];
+        }
+        return characterConfig[5];
+      }
+
+      let radarChart = null;
+      let miniRadarChart = null;
+
+      function updateRadar(scores) {
+        const labels = ["亲密需求", "表达能力", "情绪波动", "主动程度", "安全感指数"];
+        const data = [
+          scores.closeness,
+          scores.expression,
+          scores.emotion,
+          scores.initiative,
+          scores.security,
+        ];
+
+        const baseConfig = (ctx, mini = false) => ({
+          type: "radar",
+          data: {
+            labels,
+            datasets: [
+              {
+                data,
+                backgroundColor: "rgba(243, 143, 191, 0.18)",
+                borderColor: "rgba(243, 143, 191, 0.9)",
+                borderWidth: 1.5,
+                pointRadius: mini ? 0 : 2.5,
+                pointBackgroundColor: "#f38fbf",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+            },
+            scales: {
+              r: {
+                min: 0,
+                max: 5,
+                ticks: {
+                  display: false,
+                  stepSize: 1,
+                },
+                grid: {
+                  color: "rgba(120, 120, 160, 0.12)",
+                },
+                angleLines: {
+                  color: "rgba(120, 120, 160, 0.12)",
+                },
+                pointLabels: {
+                  display: !mini,
+                  color: "#767290",
+                  font: {
+                    size: mini ? 8 : 11,
+                  },
+                },
+              },
+            },
+          },
+        });
+
+        const ctx = document.getElementById("radar-canvas").getContext("2d");
+        if (radarChart) radarChart.destroy();
+        radarChart = new Chart(ctx, baseConfig(ctx, false));
+
+        const miniCtx = document.getElementById("mini-radar").getContext("2d");
+        if (miniRadarChart) miniRadarChart.destroy();
+        miniRadarChart = new Chart(miniCtx, baseConfig(miniCtx, true));
+      }
+
+      function computeAttachmentLabel(profileKey) {
+        switch (profileKey) {
+          case "strategic":
+            return "依恋类型 —— 焦虑型依恋";
+          case "gentle_growth":
+            return "依恋类型 —— 安全型依恋";
+          case "destined":
+            return "依恋类型 —— 焦虑-安全混合倾向";
+          case "rational":
+            return "依恋类型 —— 回避型依恋";
+          case "pure":
+            return "依恋类型 —— 偏安全型依恋";
+          case "restrained":
+          default:
+            return "依恋类型 —— 恐惧回避型依恋";
+        }
+      }
+
+      function computeResultAndShow() {
+        const scores = computeScores();
+        const profile = mapToProfile(scores);
+
+        let genderForDisplay = selectedGender;
+        if (genderForDisplay === "any") {
+          genderForDisplay = scores.closeness >= scores.initiative ? "female" : "male";
+        }
+        if (genderForDisplay !== "male" && genderForDisplay !== "female") {
+          genderForDisplay = "female";
+        }
+
+        const displayChar =
+          profile.characters[genderForDisplay] || profile.characters.female;
+
+        const allCharacters = [];
+        characterConfig.forEach((cfg) => {
+          allCharacters.push({
+            key: cfg.key + "-male",
+            name: cfg.characters.male.name,
+            label: cfg.label,
+            image: cfg.characters.male.image,
+            gender: "male",
+          });
+          allCharacters.push({
+            key: cfg.key + "-female",
+            name: cfg.characters.female.name,
+            label: cfg.label,
+            image: cfg.characters.female.image,
+            gender: "female",
+          });
+        });
+
+        const highlightKey = profile.key + "-" + genderForDisplay;
+        const charactersRow = document.getElementById("characters-row");
+        charactersRow.innerHTML = "";
+        const picked = [];
+        const highlightFull = allCharacters.find((c) => c.key === highlightKey);
+        if (highlightFull) {
+          picked.push(highlightFull);
+        }
+        const others = allCharacters.filter((c) => c.key !== highlightKey);
+        while (picked.length < 4 && others.length) {
+          picked.push(others.splice(Math.floor(Math.random() * others.length), 1)[0]);
+        }
+
+        picked.forEach((c) => {
+          const card = document.createElement("div");
+          card.className =
+            "char-card " + (c.key === highlightKey ? "highlight" : "muted");
+          const inner = document.createElement("div");
+          inner.className = "char-card-inner";
+          const img = document.createElement("img");
+          img.src = c.image;
+          img.alt = c.name;
+          inner.appendChild(img);
+          const nameEl = document.createElement("div");
+          nameEl.className = "char-name";
+          nameEl.textContent = c.name;
+          inner.appendChild(nameEl);
+          const tagEl = document.createElement("div");
+          tagEl.className = "char-tag";
+          tagEl.textContent = c.label;
+          inner.appendChild(tagEl);
+          card.appendChild(inner);
+          charactersRow.appendChild(card);
+        });
+
+        document.getElementById(
+          "result-main-title"
+        ).textContent = `你更像 —— ${displayChar.name}`;
+        document.getElementById(
+          "chip-atmosphere"
+        ).textContent = `恋爱番氛围 —— ${profile.label}`;
+        document.getElementById("chip-attachment").textContent =
+          computeAttachmentLabel(profile.key);
+
+        document.getElementById("text-anime").textContent = profile.animeText;
+        document.getElementById("text-attachment").textContent =
+          profile.attachmentText;
+        document.getElementById("text-advice").textContent = profile.adviceText;
+
+        document.getElementById("attachment-label-tag").textContent =
+          computeAttachmentLabel(profile.key).replace("依恋类型 —— ", "");
+
+        const shareAvatar = document.getElementById("share-avatar");
+        shareAvatar.src = displayChar.image;
+        shareAvatar.alt = displayChar.name;
+        document.getElementById(
+          "share-title"
+        ).textContent = `${displayChar.name} · ${profile.label}`;
+        document.getElementById(
+          "share-subtitle"
+        ).textContent = `${computeAttachmentLabel(
+          profile.key
+        ).replace("依恋类型 —— ", "")} —— 把喜欢藏在你的方式里，不必像谁，只需像你自己。`;
+
+        updateRadar(scores);
+        showScene("result");
+      }
+
+      document.getElementById("btn-restart").addEventListener("click", () => {
+        if (!confirm("要重新开始测试吗？当前结果将被覆盖。")) return;
+        currentIndex = 0;
+        answers.length = 0;
+        selectedGender = null;
+        genderCards.forEach((c) => c.classList.remove("selected"));
+        showScene("home");
+      });
+
+      document
+        .getElementById("btn-scroll-top")
+        .addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+  </body>
+</html>
+
